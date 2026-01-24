@@ -1,0 +1,89 @@
+name: Build Desktop Application
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Windows Desktop App
+    runs-on: windows-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npm install --prefix app
+          npm install --prefix platforms/desktop
+
+      - name: Build web application
+        run: npm run build
+
+      - name: Build Electron app
+        run: npm run build:electron:win
+
+      - name: Get version from package.json
+        id: version
+        run: |
+          $version = node -p "require('./platforms/desktop/package.json').version"
+          echo "VERSION=$version" >> $env:GITHUB_ENV
+          echo "Version: $version"
+
+      - name: Create Release
+        id: create_release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: Release v${{ env.VERSION }}
+          body: |
+            ## Chaos Video Player v${{ env.VERSION }}
+
+            ### Features
+            - Multi-platform video player support (Web, Desktop, Mobile)
+            - Local video playback using file:// protocol
+            - Bilibili and YouTube video support
+            - Custom video playback controls with progress seeking
+            - Sidebar library with video history (online videos only)
+            - Responsive design for desktop and mobile
+
+            ### Desktop Features
+            - Electron-based desktop application for Windows
+            - File dialog for local video selection
+            - Native menu integration
+            - DevTools support for debugging
+
+            ### Installation
+            - Download `Chaos ${{ env.VERSION }}.exe` for Windows
+            - Run the installer and launch Chaos
+
+            ### Web Version
+            - Visit https://chaos.yoga
+            - No installation required
+
+          files: build/electron/Chaos-*.exe
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: build/electron/Chaos-*.exe
+          retention-days: 30
+          if-no-files-found: error

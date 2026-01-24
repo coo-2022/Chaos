@@ -1,0 +1,48 @@
+# Dependencies
+node_modules
+app/node_modules
+**/node_modules
+package-lock.json
+app/package-lock.json
+
+# Build outputs (except what we need)
+build/electron
+dist
+dist-electron
+.platforms
+
+# Platform specific
+platforms
+.capacitor
+platforms/mobile
+
+# Development files
+.vscode
+.idea
+*.log
+.DS_Store
+
+# Git
+.git
+.github
+
+# Docs
+README.md
+*.md
+
+# Config files (not needed for deployment)
+.gitignore
+.eslintrc*
+.prettierrc*
+.editorconfig
+
+# Config files not needed for deployment
+tsconfig.json
+app/tsconfig.json
+
+# Other
+.env.*
+!.env.local
+coverage
+.nyc_output
+.cache

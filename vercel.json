@@ -1,0 +1,13 @@
+{
+  "name": "chaos",
+  "buildCommand": "npm run build",
+  "outputDirectory": "build/web",
+  "installCommand": "npm install && cd app && npm install",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "chaos-video",
+  "version": "1.0.0",
+  "description": "Chaos - 全平台视频播放器",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cd app && npm run dev",
+    "dev:electron": "cd app && npm run electron:dev",
+    "build": "node scripts/build/web.js",
+    "build:electron": "node scripts/build/electron.js",
+    "build:electron:win": "node scripts/build/electron.js --win",
+    "build:electron:mac": "node scripts/build/electron.js --mac",
+    "build:electron:linux": "node scripts/build/electron.js --linux",
+    "build:android": "node scripts/build/mobile.js android",
+    "build:ios": "node scripts/build/mobile.js ios",
+    "sync:android": "cd app && npx cap sync android",
+    "sync:ios": "cd app && npx cap sync ios",
+    "clean": "rm -rf build platforms/mobile/android platforms/mobile/ios"
+  },
+  "keywords": [
+    "video",
+    "player",
+    "electron",
+    "capacitor",
+    "cross-platform"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "fs-extra": "^11.3.3"
+  }
+}

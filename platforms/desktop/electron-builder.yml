@@ -1,0 +1,41 @@
+appId: com.magicvideo.app
+productName: Chaos
+directories:
+  output: ../../build/electron
+  buildResources: build
+
+files:
+  - web/**/*
+  - main.js
+  - preload.js
+  - icon.png
+  - package.json
+
+extraMetadata:
+  main: main.js
+  name: Chaos
+  author: Chaos
+  description: Chaos Video Player - Multi-platform video player
+
+win:
+  icon: icon.png
+  artifactName: Chaos-${version}.${ext}
+  target:
+    - portable
+  signAndEditExecutable: false
+
+mac:
+  icon: platforms/desktop/icon.png
+  target:
+    - dmg
+    - zip
+  category: public.app-category.entertainment
+
+linux:
+  icon: platforms/desktop/icon.png
+  target:
+    - AppImage
+    - deb
+    - rpm
+  category: Video
+  maintainer: Chaos

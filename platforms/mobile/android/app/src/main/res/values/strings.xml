@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MagicVideo</string>
+    <string name="title_activity_main">MagicVideo</string>
+    <string name="package_name">com.magicvideo.app</string>
+    <string name="custom_url_scheme">com.magicvideo.app</string>
+</resources>
